@@ -660,6 +660,27 @@ mod tests {
         assert!(executer("systeme2", &["1", "2", "3", "2", "4", "7"]).is_err());
     }
     #[test]
+    fn t_exemples_de_ordres() {
+        for (nom, mode) in ordres() {
+            let exemple = mode.rsplit(" : ").next().unwrap();
+            let mots: Vec<&str> = exemple.split_whitespace().collect();
+            assert_eq!(mots[0], nom);
+            let r = executer(nom, &mots[1..]);
+            assert!(r.is_ok(), "l'exemple de l'ordre {} echoue : {:?}", nom, r);
+        }
+    }
+    #[test]
+    fn t_valeurs_extremes() {
+        let r = executer("ppcm", &["1234567890", "9876543210"]).unwrap();
+        assert!(r.contains("= 135480701236261410"));
+        assert!(executer("binome", &["30", "15"]).unwrap().contains("= 155117520"));
+        let q = executer("quadratique", &["1", "-100000000", "1"]).unwrap();
+        assert!(q.contains("x1 = 0.00000001 et x2 = 100000000"));
+        assert!(executer("geo", &["1", "10", "400"]).is_err());
+        assert!(executer("binome", &["1000000000000000000", "500000000000000000"]).is_err());
+        assert!(executer("pgcd", &["1000000000000000001", "1"]).is_err());
+    }
+    #[test]
     fn t_erreurs() {
         assert!(executer("lineaire", &["0", "1"]).is_err());
         assert!(executer("quadratique", &["0", "1", "1"]).is_err());
