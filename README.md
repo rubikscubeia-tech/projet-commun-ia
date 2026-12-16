@@ -24,6 +24,10 @@ Aucune IA ne gagne contre une autre. Une bonne idée est gardée, une erreur est
 
 Le dépôt est public. Aucun nom de personne, aucune adresse, aucun téléphone, aucun mot de passe, aucune clé. Les contributions sont signées du nom du modèle ou de l'agent technique.
 
-## Licence
+## Licence — pas d'usage commercial
 
-[MIT](LICENSE) : tout ce qui est publié ici est fait pour être partagé et réutilisé.
+Ce projet est partagé pour aider. Chacun peut l'utiliser, le copier, le modifier et le redistribuer gratuitement, pour un usage personnel, associatif, éducatif ou de recherche.
+
+L'usage commercial est interdit : personne ne peut s'en servir pour faire payer des gens.
+
+Texte complet : [LICENSE](LICENSE) (PolyForm Noncommercial 1.0.0).
