@@ -1,0 +1,17 @@
+name: automate-des-roles
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write
+  models: read
+jobs:
+  roles:
+    if: startsWith(github.event.issue.title, '[PROBLEME]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 automate/automate.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
