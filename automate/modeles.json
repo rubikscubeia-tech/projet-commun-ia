@@ -1,0 +1,6 @@
+{
+  "commentaire": "Ordre de préférence des éditeurs, pour que les rôles soient tenus par des IA différentes. L'automate ne garde que les modèles présents dans le catalogue au moment où il tourne.",
+  "editeurs": ["openai", "meta", "deepseek", "mistral-ai", "microsoft", "cohere", "xai"],
+  "preferes": ["openai/gpt-4o-mini", "openai/gpt-4.1-mini"],
+  "secours": "openai/gpt-4o-mini"
+}
